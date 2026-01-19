@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SGZ Paysage - Créateur d’espaces verts d’exception</title>
+  <style>
+    :root {
+      --vert-fonce: #23513a;
+      --vert-clair: #7ac272;
+      --beige: #f4ecd8;
+      --blanc: #ffffff;
+      --bois: #aa8561;
+      --gris-fonce: #2c3632;
+      --ombre: rgba(35, 81, 58, 0.07);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+      background: var(--beige);
+      color: var(--gris-fonce);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(90deg, var(--vert-fonce) 80%, var(--bois) 100%);
+      color: var(--blanc);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 8px var(--ombre);
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.3rem 7vw;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-family: 'Georgia', serif;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg,var(--vert-clair),var(--beige));
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      font-weight: 700;
+    }
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    nav ul li a {
+      color: var(--blanc);
+      text-decoration: none;
+      font-size: 1rem;
+      padding: 8px 14px;
+      border-radius: 20px;
+      transition: background .2s;
+      font-weight: 500;
+    }
+    nav ul li a:hover, nav ul li a:focus {
+      background: var(--vert-clair);
+      color: var(--gris-fonce);
+    }
+    /* Hero */
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: start;
+      min-height: 70vh;
+      color: var(--blanc);
+      overflow: hidden;
+      background: var(--vert-fonce);
+    }
+    .hero-img {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 1;
+      filter: brightness(0.7) blur(0.2px);
+      transition: filter 0.4s;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+      margin-left: 7vw;
+      padding: 3rem 2rem;
+      background: rgba(35, 81, 58, 0.44);
+      border-radius: 38px;
+      box-shadow: 0 4px 28px 2px var(--ombre);
+    }
+    .hero-title {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+    }
+    .hero-subtitle {
+      font-size: 1.25rem;
+      margin-bottom: 2rem;
+      color: var(--beige);
+    }
+    .btn-cta {
+      background: linear-gradient(90deg, var(--vert-clair), var(--bois) 80%);
+      color: var(--gris-fonce);
+      padding: 13px 35px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 1px 8px var(--ombre);
+      transition: background 0.3s, color 0.18s;
+    }
+    .btn-cta:hover {
+      background: var(--bois);
+      color: var(--blanc);
+    }
+    /* Présentation */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.5rem 7vw;
+      background: var(--blanc);
+      border-radius: 35px;
+      box-shadow: 0 1px 16px 0 var(--ombre);
+      margin-bottom: 2.5rem;
+    }
+    .section-title {
+      font-size: 2.1rem;
+      color: var(--vert-fonce);
+      margin-bottom: 1.5rem;
+    }
+    .about {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.7rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .about-text {
+      flex: 1 1 340px;
+      font-size: 1.13rem;
+    }
+    .about-img {
+      flex: 0 0 320px;
+      max-width: 350px;
+      border-radius: 30px;
+      object-fit: cover;
+      box-shadow: 0 4px 18px var(--ombre);
+    }
+    /* Services */
+    .services-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      justify-content: center;
+    }
+    .service-card {
+      background: var(--beige);
+      border-radius: 30px;
+      padding: 2rem 1.2rem;
+      flex: 1 1 210px;
+      min-width: 235px;
+      max-width: 310px;
+      box-shadow: 0 2px 15px var(--ombre);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .service-card:hover {
+      box-shadow: 0 6px 20px var(--vert-clair);
+      transform: translateY(-8px) scale(1.04);
+    }
+    .service-icon {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 1.1rem;
+    }
+    .service-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: var(--vert-fonce);
+    }
+    .service-desc {
+      font-size: 1rem;
+    }
+    /* Galerie */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.7rem;
+      margin-top: 1rem;
+    }
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 2px 13px var(--ombre);
+      border: 2px solid var(--beige);
+      background: #f6f6f6;
+      transition: transform 0.17s;
+    }
+    .gallery img:hover {
+      transform: scale(1.03);
+      border-color: var(--vert-clair);
+    }
+    /* Outillage pro */
+    .protools {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.2rem;
+      justify-content: center;
+      align-items: center;
+    }
+    .tool {
+      background: var(--blanc);
+      border-radius: 20px 40px 20px 40px;
+      box-shadow: 0 2px 13px var(--ombre);
+      padding: 1rem 1.2rem .6rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 160px;
+      min-height: 190px;
+      transition: box-shadow 0.20s;
+    }
+    .tool img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      border-radius: 16px;
+      margin-bottom: 10px;
+      background: var(--beige);
+      box-shadow: 0 1px 4px var(--ombre);
+    }
+    .tool span {
+      font-size: 1rem;
+      color: var(--vert-fonce);
+      font-weight: 500;
+      margin-top: 7px;
+    }
+    /* Contact */
+    .contact-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      margin-top: 1.8rem;
+    }
+    .contact-info {
+      flex: 1 1 260px;
+      min-width: 230px;
+    }
+    .contact-fields {
+      flex: 2 1 340px;
+      min-width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    .contact-fields input, .contact-fields textarea {
+      font-size: 1rem;
+      padding: 11px 17px;
+      border: 1.5px solid var(--vert-clair);
+      border-radius: 18px;
+      background: var(--beige);
+      resize: none;
+      margin-bottom: 2px;
+      font-family: inherit;
+      transition: border 0.18s;
+    }
+    .contact-fields input:focus, .contact-fields textarea:focus {
+      outline: none;
+      border-color: var(--vert-fonce);
+      background: var(--blanc);
+    }
+    .contact-fields button {
+      align-self: flex-start;
+      margin-top: 5px;
+    }
+    .contact-info h4 {
+      margin: 0 0 10px;
+      color: var(--vert-fonce);
+    }
+    .contact-info p, .contact-info a {
+      font-size: 1rem;
+      color: var(--gris-fonce);
+      text-decoration: none;
+    }
+    .contact-info a:hover {
+      text-decoration: underline;
+      color: var(--vert-clair);
+    }
+    /* Footer */
+    footer {
+      background: var(--vert-fonce);
+      color: var(--blanc);
+      padding: 2rem 0 1rem 0;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    footer a {
+      color: var(--vert-clair);
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+    /* Responsive */
+    @media (max-width: 991px) {
+      .navbar { padding: 1rem 3vw; }
+      section { padding: 2.1rem 4vw; }
+      .hero-content { margin-left: 1vw; }
+      .about { flex-direction: column; align-items: flex-start; }
+      .about-img { margin-top: 1.5rem; }
+    }
+    @media (max-width: 600px) {
+      .navbar { flex-direction: column; align-items: flex-start; gap: 10px; }
+      nav ul { gap: 1rem; }
+      .hero-content { padding: 1.1rem 5vw; margin: 0; }
+      .section-title { font-size: 1.29rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="navbar">
+      <span class="logo">SGZ Paysage</span>
+      <nav>
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#presentation">Présentation</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#galerie">Galerie</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Accueil / Hero -->
+  <section class="hero" id="accueil">
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80" class="hero-img" alt="Jardin paysager verdoyant immersion"/>
+    <div class="hero-content">
+      <div class="hero-title">L’excellence du paysage, au service de votre espace.&nbsp;🌿</div>
+      <div class="hero-subtitle">
+        SGZ Paysage façonne, entretient et sublime vos extérieurs avec élégance et respect de la nature.
+      </div>
+      <a href="#contact" class="btn-cta">Demander un devis</a>
+    </div>
+  </section>
+
+  <!-- Présentation -->
+  <section id="presentation">
+    <div class="section-title">Qui sommes-nous ?</div>
+    <div class="about">
+      <div class="about-text">
+        <strong>SGZ Paysage</strong> accompagne particuliers, entreprises et collectivités pour tous travaux d’espaces verts de haute qualité.<br><br>
+        Forts d’un savoir-faire éprouvé et d’une équipe passionnée, nous proposons des prestations sur-mesure&nbsp;: <b>création, entretien et aménagement extérieur</b>.<br><br>
+        Nos engagements&nbsp;: <b>écoute, professionnalisme</b>, respect de l’environnement et <b>sens du détail</b> pour des jardins épanouis toute l’année.<br>
+        Profitez d’un accompagnement personnalisé et de conseils adaptés à vos envies et à votre cadre de vie.
+      </div>
+      <img class="about-img" src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=480&q=80"
+        alt="Équipe SGZ en action dans un espace vert" />
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="section-title">Nos services</div>
+    <div class="services-container">
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="#7ac272"/><path d="M16 46C16 39 26 26 36 26C46 26 46 41 46 46Z" stroke="#23513a" stroke-width="3" fill="#F4ECD8"/></svg>
+        <div class="service-title">Entretien des jardins</div>
+        <div class="service-desc">Tonte, taille, soin régulier des pelouses, massifs, haies et arbres.</div>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 64 64" fill="none"><rect x="11" y="27" width="42" height="25" rx="8" fill="#F4ECD8" stroke="#7ac272" stroke-width="3"/><rect x="27" y="12" width="10" height="25" rx="5" fill="#7ac272" stroke="#23513a" stroke-width="2"/></svg>
+        <div class="service-title">Création de jardins</div>
+        <div class="service-desc">Conception et réalisation d’aménagements sur-mesure (plantations, massifs, gazons, terrasses…)</div>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="32" fill="#7ac272"/><rect x="19" y="29" width="26" height="6" rx="3" fill="#F4ECD8" stroke="#23513a" stroke-width="2"/><rect x="36" y="19" width="6" height="26" rx="3" fill="#F4ECD8" stroke="#23513a" stroke-width="2"/></svg>
+        <div class="service-title">Taille & Élagage</div>
+        <div class="service-desc">Taille des haies, arbres fruitiers&nbsp;; élagage sécurisé de grands arbres.</div>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 64 64" fill="none"><rect width="54" height="42" x="5" y="13" rx="8" fill="#F4ECD8" stroke="#7ac272" stroke-width="3"/><rect x="21" y="7" width="22" height="11" rx="5" fill="#7ac272" stroke="#23513a" stroke-width="2"/></svg>
+        <div class="service-title">Aménagement extérieur</div>
+        <div class="service-desc">Terrasses bois, allées, clôtures, paillage, ouvrages paysagers sur-mesure.</div>
+      </div>
+    </div>
+    <div class="protools">
+      <div class="tool">
+        <img src="https://images.unsplash.com/photo-1510915228340-29c85a43dcfe?auto=format&fit=crop&w=120&q=80" alt="Tondeuse à gazon professionnelle" />
+        <span>Tondeuse pro</span>
+      </div>
+      <div class="tool">
+        <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=120&q=80" alt="Taille-haies de précision" />
+        <span>Taille-haies</span>
+      </div>
+      <div class="tool">
+        <img src="https://images.unsplash.com/photo-1454023492550-5696f8ff10e1?auto=format&fit=crop&w=120&q=80" alt="Débroussailleuse" />
+        <span>Débroussailleuse</span>
+      </div>
+      <div class="tool">
+        <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=120&q=80" alt="Matériel jardinage" />
+        <span>Outils de jardin</span>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Galerie -->
+  <section id="galerie">
+    <div class="section-title">Quelques jardinS & réalisations</div>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1465101178521-c1a9136a3a8b?auto=format&fit=crop&w=480&q=80" alt="Gazon entretenu SGZ" />
+      <img src="https://images.unsplash.com/photo-1470137430626-983a37b8ea46?auto=format&fit=crop&w=480&q=80" alt="Haies paysagères" />
+      <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=480&q=80" alt="Aménagement paysager moderne" />
+      <img src="https://images.unsplash.com/photo-1468421870903-4df1664ac249?auto=format&fit=crop&w=480&q=80" alt="Arbres & élagage" />
+      <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=480&q=80" alt="Massifs fleuris" />
+      <img src="https://images.unsplash.com/photo-1439122955806-6c6a0def9947?auto=format&fit=crop&w=480&q=80" alt="Extérieurs aménagés" />
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="section-title">Contactez-nous</div>
+    <div class="contact-form">
+      <div class="contact-info">
+        <h4>SGZ Paysage</h4>
+        <p>
+          📍 51 rue du Jardinier, 75000 Paris<br>
+          📞 <a href="tel:+33123456789">01 23 45 67 89</a><br>
+          ✉️ <a href="mailto:contact@sgzpaysage.fr">contact@sgzpaysage.fr</a>
+        </p>
+        <p>
+          <b>Intervention :</b> Paris et Île-de-France<br>
+          <b>Horaires :</b> Lun-Ven 08h-18h
+        </p>
+      </div>
+      <form class="contact-fields" autocomplete="off" action="mailto:contact@sgzpaysage.fr" method="POST" enctype="text/plain">
+        <input type="text" name="nom" placeholder="Votre nom" required>
+        <input type="email" name="email" placeholder="Votre e-mail" required>
+        <textarea name="message" rows="5" placeholder="Votre message" required></textarea>
+        <button type="submit" class="btn-cta">Envoyer le message</button>
+      </form>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer>
+    &copy; 2024 SGZ Paysage - Création & entretien d’espaces verts | Site réalisé avec la nature pour inspiration.<br>
+    <span>🌱 <a href="mailto:contact@sgzpaysage.fr">Contact direct</a></span>
+  </footer>
+</body>
+</html>
